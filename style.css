@@ -1,0 +1,83 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0b0b14;
+  color: #9aa0c8;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#wrap {
+  position: relative;
+  width: min(100vw, calc((100vh - 34px) * 256 / 224));
+  aspect-ratio: 256 / 224;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+  box-shadow: 0 0 0 3px #1c1c34, 0 0 40px rgba(90, 80, 200, .35);
+}
+
+/* leve efecto de scanlines, muy sutil */
+#wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.07) 3px);
+}
+
+#help {
+  margin: 8px 6px 0;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.3;
+  opacity: .8;
+}
+
+/* controles tactiles: solo en pantallas touch */
+#touch { display: none; }
+
+@media (pointer: coarse) {
+  #help { display: none; }
+  body { justify-content: flex-start; }
+  #wrap { width: min(100vw, calc((100vh - 150px) * 256 / 224)); margin-top: 4px; }
+  #touch {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14px;
+  }
+  #touch .pad, #touch .act { display: flex; gap: 12px; align-items: center; }
+  #touch button {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    border: 3px solid #4a4a8a;
+    background: rgba(40, 40, 90, .75);
+    color: #e8e8ff;
+    font: bold 22px "Courier New", monospace;
+    touch-action: none;
+  }
+  #touch button.small { width: 56px; height: 34px; border-radius: 10px; font-size: 11px; }
+  #touch button.on { background: rgba(120, 120, 230, .85); }
+}

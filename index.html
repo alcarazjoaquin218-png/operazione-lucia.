@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Operazione Lucia - Italia 1943</title>
+<meta name="description" content="Plataformas 8-bit estilo SNES ambientado en la Italia de 1943. Rescata a tu hija Lucia.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="256" height="224"></canvas>
+  <div id="touch">
+    <div class="pad">
+      <button data-key="ArrowLeft" aria-label="Izquierda">&#9664;</button>
+      <button data-key="ArrowRight" aria-label="Derecha">&#9654;</button>
+    </div>
+    <div class="act">
+      <button data-key="Enter" class="small">START</button>
+      <button data-key="KeyX" aria-label="Disparar">B</button>
+      <button data-key="KeyZ" aria-label="Saltar">A</button>
+    </div>
+  </div>
+</div>
+<p id="help">Flechas / WASD: mover &middot; Z / Espacio: saltar &middot; X: disparar &middot; &#8595; + saltar: bajar de tablones &middot; P: pausa &middot; M: sonido</p>
+
+<script src="font.js"></script>
+<script src="audio.js"></script>
+<script src="sprites.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
